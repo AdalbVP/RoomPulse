@@ -53,6 +53,10 @@ describe("POST /tickets", () => {
     ["decimal", { roomNumber: 101.5 }],
     ["zero", { roomNumber: 0 }],
     ["too big", { roomNumber: 10000 }],
+    ["a room ending in 13", { roomNumber: 113 }],
+    ["a gap between the wings", { roomNumber: 120 }],
+    ["floor 7 has no 700", { roomNumber: 700 }],
+    ["a floor that does not exist", { roomNumber: 800 }],
   ])("rejects an invalid roomNumber (%s)", async (_label, body) => {
     const res = await request(app).post("/tickets").send(body)
 
@@ -60,6 +64,13 @@ describe("POST /tickets", () => {
     expect(res.body.error.code).toBe("VALIDATION_ERROR")
     expect(await prisma.serviceTicket.count()).toBe(0)
     expect(emit).not.toHaveBeenCalled()
+  })
+
+  it.each([100, 150, 602, 650, 734])("accepts the real room %i", async (roomNumber) => {
+    const res = await request(app).post("/tickets").send({ roomNumber })
+
+    expect(res.status).toBe(201)
+    expect(res.body.roomNumber).toBe(roomNumber)
   })
 
   it("rejects a body that is not valid JSON", async () => {
