@@ -4,7 +4,9 @@ Real-time tracking of room service orders for hotels. Every order is a *ticket* 
 
 ![RoomPulse board with tickets in each column](docs/screenshot.png)
 
-**Live demo:** coming soon
+**Live demo:** [roompulse-demo.netlify.app](https://roompulse-demo.netlify.app)
+
+The API runs on a free plan and sleeps when idle, so the first load can take up to a minute.
 
 > Personal portfolio project. It is not affiliated with any commercial product that shares its name.
 
@@ -94,7 +96,7 @@ sequenceDiagram
 
 | Method | Endpoint | Description | Responses |
 |---|---|---|---|
-| `POST` | `/tickets` | Create a ticket. Body: `{ "roomNumber": 1-9999 }` | `201`, `400` |
+| `POST` | `/tickets` | Create a ticket. Body: `{ "roomNumber": a valid hotel room }` | `201`, `400` |
 | `GET` | `/tickets/active` | Tickets that are not completed, oldest first | `200` |
 | `PATCH` | `/tickets/:id/status` | Deliver a ticket. Body: `{ "status": "LIGHT" \| "TRAY" \| "CART" }` | `200`, `400`, `404`, `409` |
 | `PATCH` | `/tickets/:id/complete` | Complete a delivered ticket | `200`, `404`, `409` |
@@ -125,6 +127,7 @@ Error example:
 - **Frontend:** React, Vite, TypeScript, socket.io-client
 - **Tests:** Vitest, Supertest
 - **Tooling:** npm workspaces, Docker Compose
+- **Deployment:** Netlify (frontend), Render (API), Neon (PostgreSQL)
 
 ## Run it locally
 
@@ -204,5 +207,4 @@ apps/
 ## Roadmap
 
 - Authentication and roles (for example reception vs. service staff).
-- Public live demo.
 - Shared package for the types used by the backend and the frontend.
