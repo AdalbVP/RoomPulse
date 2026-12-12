@@ -1,0 +1,10 @@
+# Netlify only builds the frontend of this monorepo.
+# Dependencies are installed from the repository root (npm workspaces).
+# Set VITE_API_URL in Netlify > Site configuration > Environment variables.
+
+[build]
+  command = "npm run build --workspace=frontend"
+  publish = "apps/frontend/dist"
+
+[build.environment]
+  NODE_VERSION = "22"
